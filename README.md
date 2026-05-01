@@ -1,3 +1,2 @@
-# Neural Net
 ### About
-Just another neural net implementation.
+Just another multi-layer perceptron.
