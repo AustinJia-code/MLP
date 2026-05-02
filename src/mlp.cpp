@@ -99,7 +99,7 @@ std::vector<data_t> MLP::predict (const std::vector<data_t>& features) const
 
     // ret
     std::vector<data_t> labels (params_.out_dim);
-    std::copy (cur_vals.begin (), cur_vals.begin () + params_.out_dim,
+    std::copy (prev_vals.begin (), prev_vals.begin () + params_.out_dim,
                labels.begin ());
 
     return labels;
