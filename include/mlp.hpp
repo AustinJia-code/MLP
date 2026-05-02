@@ -35,6 +35,7 @@ public:
         const size_t out_dim    = 0;
         const weight_t alpha    = 0;
         const ActivationFunction ac_func = ActivationFunction::LINEAR;
+        const unsigned int seed = 0;
     };
 
     /**

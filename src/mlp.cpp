@@ -7,6 +7,7 @@
 
 #include <algorithm>
 #include <cmath>
+#include <random>
 
 /**
  * Apply an activation function
@@ -33,6 +34,8 @@ MLP::MLP (const Params& params)
 {
     size_t n_layers = layers_.size ();
 
+    std::mt19937 rng (params_.seed);
+
     // layer 0 is immediately after input
     for (size_t i = 0; i < n_layers; ++i)
     {
@@ -44,8 +47,14 @@ MLP::MLP (const Params& params)
             ? params_.out_dim
             : params_.layer_sizes[i];
 
-        layers_[i].weights = std::vector<weight_t> (cur_size * prev_size);
-        layers_[i].biases  = std::vector<data_t> (cur_size);
+        // Glorot random init
+        float limit = std::sqrt (6.0f / (prev_size + cur_size));
+        std::uniform_real_distribution<float> dist (-limit, limit);
+        layers_[i].weights.resize (cur_size * prev_size);
+        for (auto& w : layers_[i].weights)
+            w = dist (rng);
+
+        layers_[i].biases = std::vector<data_t> (cur_size, 0.0f);
 
         largest_layer_size_ = std::max (cur_size, largest_layer_size_);
     }
